@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Arpa Viva · Iniciar sesión</title>
+  <meta name="description" content="Acceso a Arpa Viva: clases y recursos de arpa." />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <h1 class="brand">ARPA VIVA</h1>
+    <p class="tagline">Encuentra aquí tus recursos de arpa</p>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="card" aria-labelledby="login-title">
+      <h2 id="login-title">Iniciar sesión</h2>
+
+      <form id="login-form" novalidate aria-describedby="login-help">
+        <div class="form-field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required
+                 aria-invalid="false" />
+          <p class="error" id="email-error" aria-live="polite"></p>
+        </div>
+
+        <div class="form-field">
+          <label for="password">Contraseña</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required
+                 aria-invalid="false" />
+          <p class="error" id="password-error" aria-live="polite"></p>
+        </div>
+
+        <div class="form-field inline">
+          <input id="remember" name="remember" type="checkbox" />
+          <label for="remember">Recordarme</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Entrar</button>
+
+        <p id="login-help" class="help">
+          ¿No tienes cuenta? <a href="register.html">Crear cuenta</a> ·
+          <a href="#">¿Olvidaste la contraseña?</a>
+        </p>
+
+        <div class="form-banner" role="alert" aria-live="polite" hidden></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <small>© Arpa Viva</small>
+  </footer>
+
+  <script src="assets/js/mock-api.js" defer></script>
+  <script src="assets/js/login.js" defer></script>
+</body>
+</html>

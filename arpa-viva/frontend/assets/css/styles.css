@@ -1,0 +1,178 @@
+/* ===============================
+   *Arpa Viva* estilos
+   =============================== */
+
+:root{
+  --font-base: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  --text: #000;            /* texto negro */
+  --bg: #fff;              /* fondo blanco */
+  --muted: #6b7280;        /* gris texto secundario */
+  --surface: #f5f5f5;      /* tarjetas suaves */
+  --line: #e5e7eb;         /* bordes ligeros */
+
+  --primary: #1f2937;      /* gris muy oscuro (botón principal) */
+  --primary-contrast: #fff;
+
+  --radius: 14px;
+  --space-1: .5rem;
+  --space-2: .75rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --maxw-card: 520px;
+}
+
+/* Reset */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-base);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.5;
+}
+
+/* Tipos */
+h1, h2, h3 { line-height: 1.2; margin: 0 0 var(--space-3); }
+p { margin: 0 0 var(--space-3); }
+a { color: inherit; text-decoration: underline; }
+a:focus-visible { outline: 3px solid #94a3b8; outline-offset: 2px; }
+
+/* Cabecera / pie */
+.site-header, .site-footer {
+  text-align: center;
+  padding: var(--space-5) var(--space-3) var(--space-3);
+}
+.brand { letter-spacing: 2px; font-weight: 800; }
+.tagline { color: var(--muted); margin-top: .25rem; }
+
+.site-footer { padding: var(--space-4) var(--space-3); color: var(--muted); }
+
+/* Layout principal */
+#main {
+  display: grid;
+  place-items: start center; /* centrado horizontal, empieza arriba */
+  padding: var(--space-3);
+}
+
+/* Tarjeta */
+.card {
+  width: 100%;
+  max-width: var(--maxw-card);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space-5);
+  box-shadow: 0 8px 24px rgba(0,0,0,.06);
+}
+
+/* Formularios */
+form { display: grid; gap: var(--space-3); }
+
+.form-field { display: grid; gap: .35rem; }
+.form-field.inline { display: flex; align-items: center; gap: .5rem; }
+
+label { font-weight: 600; }
+
+input, select, button {
+  font: inherit;
+}
+
+input, select {
+  width: 100%;
+  padding: .75rem .9rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text);
+}
+
+input::placeholder { color: #9ca3af; }
+
+input:focus-visible, select:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+  border-color: #93c5fd;
+}
+
+/* Botones */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .85rem 1rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform .02s ease-in, box-shadow .15s ease;
+  user-select: none;
+}
+
+.btn:active { transform: translateY(1px); }
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--primary-contrast);
+  box-shadow: 0 6px 14px rgba(0,0,0,.12);
+}
+.btn-primary:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+/* Textos auxiliares */
+.help { color: var(--muted); font-size: .95rem; }
+
+/* Errores */
+.error {
+  min-height: 1.25rem;
+  color: #b91c1c;
+  font-size: .95rem;
+}
+
+[aria-invalid="true"] {
+  border-color: #ef4444 !important;
+  background: #fff7f7;
+}
+
+.form-banner {
+  margin-top: .25rem;
+  padding: .75rem .9rem;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: #111827;
+}
+.form-banner[hidden] { display: none; }
+
+/* Utilidades pequeñas */
+.visually-hidden {
+  position: absolute !important;
+  height: 1px; width: 1px;
+  overflow: hidden; clip: rect(1px,1px,1px,1px);
+  white-space: nowrap;
+}
+
+/* Responsive */
+@media (min-width: 680px) {
+  #main { min-height: 60vh; place-items: center; }
+  .site-header { padding-bottom: var(--space-5); }
+}
+
+/* Prefiere esquema oscuro del SO */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0d10;
+    --text: #f8fafc;
+    --surface: #111418;
+    --line: #1f232a;
+    --primary: #e5e7eb;
+    --primary-contrast: #0b0d10;
+  }
+  a { color: inherit; }
+  .card { background: #0f1216; }
+  input, select { background: #0f1216; color: var(--text); border-color: var(--line); }
+  .form-banner { background: #0f1216; border-color: var(--line); color: var(--text); }
+}
